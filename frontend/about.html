@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About QIS College of Engineering & Technology | QISCET Autonomous</title>
+    <meta name="description"
+        content="Learn about QIS College of Engineering and Technology (QISCET), Ongole — established in 1998, JNTUK Autonomous, NAAC A+ Grade, NBA Accredited.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/qiscet-logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="ambient-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header scrolled" id="siteHeader">
+        <div class="container nav-container">
+            <div class="header-left">
+                <a href="/portal.html" class="logo-area">
+                    <img src="assets/qiscet-logo.png" alt="QIS College of Engineering and Technology Logo" class="logo-emblem">
+                    <div class="logo-text-group">
+                        <span class="logo-text" data-i18n="logo_title">QIS COLLEGE</span>
+                        <span class="logo-sub" data-i18n="logo_sub">Engineering & Tech</span>
+                    </div>
+                </a>
+
+                <nav class="main-nav">
+                    <a href="/portal.html#about" class="nav-link" data-i18n="nav_overview">Overview</a>
+                    <a href="/portal.html#portal" class="nav-link" data-i18n="nav_academics">Academics</a>
+                    <a href="/portal.html#placements" class="nav-link" data-i18n="nav_placements">Placements</a>
+                    <a href="/portal.html#gallery" class="nav-link" data-i18n="nav_campus">Campus</a>
+                    <a href="/about.html" class="nav-link active" data-i18n="nav_about">About</a>
+                </nav>
+            </div>
+
+            <div class="header-right">
+                <div class="theme-switch-container" id="themeSwitchContainer">
+                    <button type="button" class="theme-switch-btn active" id="btnThemeDark" onclick="setTheme('dark')" title="Switch to Dark Mode" data-i18n-title="theme_dark_title">
+                        <span class="theme-switch-icon">🌙</span>
+                        <span class="theme-switch-text" data-i18n="theme_dark">Dark</span>
+                    </button>
+                    <button type="button" class="theme-switch-btn" id="btnThemeLight" onclick="setTheme('light')" title="Switch to Light Mode" data-i18n-title="theme_light_title">
+                        <span class="theme-switch-icon">☀️</span>
+                        <span class="theme-switch-text" data-i18n="theme_light">Light</span>
+                    </button>
+                </div>
+
+                <div class="badge-autonomous">
+                    <div class="badge-dot"></div>
+                    <span data-i18n="badge_autonomous">NAAC A+ Autonomous</span>
+                </div>
+
+                <!-- Scrolling Marquee Language Switcher (Top-Right Corner) -->
+                <div class="site-lang-switcher" id="siteLangSwitcher">
+                    <button type="button" class="site-lang-btn" id="siteLangBtn" onclick="toggleSiteLangDropdown(event)" aria-haspopup="listbox" aria-expanded="false" title="Choose website language" data-i18n-title="lang_btn_title">
+                        <span class="site-lang-globe">🌐</span>
+                        <span class="site-lang-marquee-window" aria-hidden="true">
+                            <span class="site-lang-marquee-track">
+                                <span>Language</span><span class="site-lang-sep">•</span>
+                                <span>భాష</span><span class="site-lang-sep">•</span>
+                                <span>भाषा</span><span class="site-lang-sep">•</span>
+                                <span>மொழி</span><span class="site-lang-sep">•</span>
+                                <span>ಭಾಷೆ</span><span class="site-lang-sep">•</span>
+                                <span>Language</span><span class="site-lang-sep">•</span>
+                                <span>భాష</span><span class="site-lang-sep">•</span>
+                                <span>भाषा</span><span class="site-lang-sep">•</span>
+                                <span>மொழி</span><span class="site-lang-sep">•</span>
+                                <span>ಭಾಷೆ</span><span class="site-lang-sep">•</span>
+                            </span>
+                        </span>
+                        <span class="site-lang-caret">▾</span>
+                    </button>
+                    <div class="site-lang-dropdown" id="siteLangDropdown" role="listbox"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="portal-section" style="padding-top: 8rem;">
+        <div class="container">
+            <div class="section-header">
+                <div class="hero-badge" data-i18n="about_badge">Established 1998 · Sri Nidamanuri Educational Society</div>
+                <h1 class="section-title">
+                    <span data-i18n="about_title_prefix">About</span> <span class="text-gradient-brand" data-i18n="about_title_accent">QIS College of Engineering &amp; Technology</span>
+                </h1>
+                <p class="section-subtitle" data-i18n="about_subtitle">
+                    An autonomous JNTUK-affiliated engineering institution in Ongole, Andhra Pradesh,
+                    recognized by UGC, approved by AICTE, and accredited with NAAC A+ Grade.
+                </p>
+            </div>
+
+            <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                <div class="glass-card" style="padding: 2rem;">
+                    <h2 class="text-gradient-brand" style="margin-bottom: 1rem;" data-i18n="about_highlights_title">Institutional Highlights</h2>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-secondary); font-size: 0.92rem;">
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_h1_k">Affiliation:</strong> <span data-i18n="about_h1_v">JNTU Kakinada (Autonomous under UGC 2(f) &amp; 12(B))</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_h2_k">Accreditations:</strong> <span data-i18n="about_h2_v">NAAC A+ Grade, NBA Accredited (CSE, ECE, EEE, Mech, IT), ISO 9001:2015</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_h3_k">NIRF Band:</strong> <span data-i18n="about_h3_v">201–300 Rank Band (Engineering)</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_h4_k">AP EAPCET Code:</strong> <span data-i18n="about_h4_v">QISE / QISC</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_h5_k">Campus:</strong> <span data-i18n="about_h5_v">13+ acre eco-friendly Wi-Fi campus on Pondur Road, Ongole</span></li>
+                    </ul>
+                </div>
+
+                <div class="glass-card" style="padding: 2rem;">
+                    <h2 class="text-gradient-accent" style="margin-bottom: 1rem;" data-i18n="about_lead_title">Leadership &amp; Contact</h2>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-secondary); font-size: 0.92rem;">
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_l1_k">Founder &amp; Chairman:</strong> <span data-i18n="about_l1_v">Sri Nidamanuri Nageswara Rao</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_l2_k">Executive Chairman:</strong> <span data-i18n="about_l2_v">Dr. N.S. Kalyan Chakravarthy</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_l3_k">Secretary &amp; Correspondent:</strong> <span data-i18n="about_l3_v">Sri N. Surya Kalyan Chakravarthy</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_l4_k">Principal:</strong> <span data-i18n="about_l4_v">Dr. Y.V. Hanumantha Rao, M.Tech, Ph.D</span></li>
+                        <li><strong style="color: var(--text-primary);" data-i18n="about_l5_k">Contact:</strong> <span data-i18n="about_l5_v">+91 92464 19542 · principal@qiscet.edu.in</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card" style="padding: 2rem; text-align: center;">
+                <h2 class="text-gradient-brand" style="margin-bottom: 0.75rem;" data-i18n="about_cta_title">Have Questions About Admissions or Fees?</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;" data-i18n="about_cta_desc">
+                    Return to the interactive portal to estimate annual fees, browse courses, or chat live with QIS AI.
+                </p>
+                <a href="/portal.html" class="btn btn-primary" data-i18n="about_cta_btn">← Back to Interactive Portal</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-bottom" style="border-top: none; padding-top: 0;">
+            <div data-i18n="footer_rights">© 2026 QIS College of Engineering and Technology. All Rights Reserved.</div>
+            <div><span data-i18n="footer_powered">Powered by</span> <strong class="text-gradient-brand" data-i18n="footer_engine">QIS AI Engine</strong></div>
+        </div>
+    </footer>
+
+    <script src="js/siteI18n.js"></script>
+
+    <script>
+        function applyTheme(themeKey) {
+            const validTheme = themeKey === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', validTheme);
+            try { localStorage.setItem('qis_theme', validTheme); } catch (e) { }
+            const darkBtn = document.getElementById('btnThemeDark');
+            const lightBtn = document.getElementById('btnThemeLight');
+            if (darkBtn && lightBtn) {
+                lightBtn.classList.toggle('active', validTheme === 'light');
+                darkBtn.classList.toggle('active', validTheme !== 'light');
+            }
+        }
+        function setTheme(themeKey) { applyTheme(themeKey); }
+        try { applyTheme(localStorage.getItem('qis_theme') || 'dark'); } catch (e) { applyTheme('dark'); }
+    </script>
+</body>
+
+</html>
