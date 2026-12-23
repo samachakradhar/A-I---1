@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QIS College of Engineering & Technology | Autonomous College & AI Portal</title>
+    <meta name="description"
+        content="Discover QIS College of Engineering and Technology (QISCET). Established in 1998, JNTUK Autonomous, NAAC A+ Grade. Chat with QIS AI for course listings, placement stats, and fees.">
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="assets/qiscet-logo.png">
+
+    <!-- Modular CSS System -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Ambient drifts -->
+    <div class="ambient-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Background images crossfader -->
+    <div class="bg-slideshow-container" id="bgSlideshow">
+        <img class="slide-img active"
+            src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1600&auto=format&fit=crop"
+            alt="Campus">
+        <img class="slide-img"
+            src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1600&auto=format&fit=crop"
+            alt="Library">
+        <img class="slide-img"
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop"
+            alt="Graduation">
+        <img class="slide-img"
+            src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?q=80&w=1600&auto=format&fit=crop"
+            alt="Classroom">
+        <div class="bg-slideshow-overlay"></div>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <div class="header-left">
+                <a href="#" class="logo-area">
+                    <img src="assets/qiscet-logo.png" alt="QIS College of Engineering and Technology Logo" class="logo-emblem">
+                    <div class="logo-text-group">
+                        <span class="logo-text" data-i18n="logo_title">QIS COLLEGE</span>
+                        <span class="logo-sub" data-i18n="logo_sub">Engineering & Tech</span>
+                    </div>
+                </a>
+
+                <nav class="main-nav">
+                    <a href="#about" class="nav-link active" data-i18n="nav_overview">Overview</a>
+                    <a href="#portal" class="nav-link" data-i18n="nav_academics">Academics</a>
+                    <a href="#placements" class="nav-link" onclick="openPlacementsTab(event)" data-i18n="nav_placements">Placements</a>
+                    <a href="#gallery" class="nav-link" data-i18n="nav_campus">Campus</a>
+                    <a href="/about.html" class="nav-link" data-i18n="nav_about">About</a>
+                </nav>
+            </div>
+
+            <div class="header-right">
+                <!-- Theme Switcher: Dark & Light Modes Only -->
+                <div class="theme-switch-container" id="themeSwitchContainer">
+                    <button type="button" class="theme-switch-btn active" id="btnThemeDark" onclick="setTheme('dark')" title="Switch to Dark Mode" data-i18n-title="theme_dark_title">
+                        <span class="theme-switch-icon">🌙</span>
+                        <span class="theme-switch-text" data-i18n="theme_dark">Dark</span>
+                    </button>
+                    <button type="button" class="theme-switch-btn" id="btnThemeLight" onclick="setTheme('light')" title="Switch to Light Mode" data-i18n-title="theme_light_title">
+                        <span class="theme-switch-icon">☀️</span>
+                        <span class="theme-switch-text" data-i18n="theme_light">Light</span>
+                    </button>
+                </div>
+
+                <div class="badge-autonomous">
+                    <div class="badge-dot"></div>
+                    <span data-i18n="badge_autonomous">NAAC A+ Autonomous</span>
+                </div>
+
+                <!-- Scrolling Marquee Language Switcher (Top-Right Corner) -->
+                <div class="site-lang-switcher" id="siteLangSwitcher">
+                    <button type="button" class="site-lang-btn" id="siteLangBtn" onclick="toggleSiteLangDropdown(event)" aria-haspopup="listbox" aria-expanded="false" title="Choose website language" data-i18n-title="lang_btn_title">
+                        <span class="site-lang-globe">🌐</span>
+                        <span class="site-lang-marquee-window" aria-hidden="true">
+                            <span class="site-lang-marquee-track">
+                                <span>Language</span><span class="site-lang-sep">•</span>
+                                <span>భాష</span><span class="site-lang-sep">•</span>
+                                <span>भाषा</span><span class="site-lang-sep">•</span>
+                                <span>மொழி</span><span class="site-lang-sep">•</span>
+                                <span>ಭಾಷೆ</span><span class="site-lang-sep">•</span>
+                                <span>Language</span><span class="site-lang-sep">•</span>
+                                <span>భాష</span><span class="site-lang-sep">•</span>
+                                <span>भाषा</span><span class="site-lang-sep">•</span>
+                                <span>மொழி</span><span class="site-lang-sep">•</span>
+                                <span>ಭಾಷೆ</span><span class="site-lang-sep">•</span>
+                            </span>
+                        </span>
+                        <span class="site-lang-caret">▾</span>
+                    </button>
+                    <div class="site-lang-dropdown" id="siteLangDropdown" role="listbox"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="about">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-badge" data-i18n="hero_badge">
+                        ✨ JNTUK Autonomous & NAAC A+ Accredited Campus
+                    </div>
+                    <h1 class="hero-title">
+                        <span data-i18n="hero_title_line1">Empowering Future</span> <br />
+                        <span class="text-gradient-brand" data-i18n="hero_title_line2">Innovators & Leaders</span>
+                    </h1>
+                    <p class="hero-description" data-i18n="hero_desc">
+                        Established in 1998 in Ongole. QIS College delivers world-class engineering education,
+                        cutting-edge research centers of excellence, and 800+ top tier career placements annually.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="toggleChat()">
+                            <span data-i18n="hero_cta_chat">💬 Launch QIS AI Portal</span>
+                            <svg class="icon-svg" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <a href="#portal" class="btn btn-secondary" data-i18n="hero_cta_explore">Explore Programs</a>
+                    </div>
+                </div>
+
+                <div class="hero-stats-panel">
+                    <div class="stat-capsule">
+                        <span class="stat-num text-gradient-brand">824+</span>
+                        <span class="stat-lbl" data-i18n="stat_offers_lbl">Campus Placement Offers</span>
+                    </div>
+                    <div class="stat-capsule">
+                        <span class="stat-num text-gradient-accent">10 LPA</span>
+                        <span class="stat-lbl" data-i18n="stat_pkg_lbl">Highest On-Campus Offer</span>
+                    </div>
+                    <div class="stat-capsule">
+                        <span class="stat-num text-gradient-brand">A+</span>
+                        <span class="stat-lbl" data-i18n="stat_naac_lbl">NAAC Accreditation</span>
+                    </div>
+                    <div class="stat-capsule">
+                        <span class="stat-num text-gradient-accent">QISE</span>
+                        <span class="stat-lbl" data-i18n="stat_code_lbl">AP EAMCET Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DATA PORTAL -->
+    <section class="portal-section" id="portal">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span data-i18n="portal_title_prefix">Interactive Academic</span> <span class="text-gradient-brand" data-i18n="portal_title_accent">Data Portal</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="portal_subtitle">
+                    Explore undergraduate B.Tech courses, fee structures, and placement track records.
+                </p>
+            </div>
+
+            <!-- TABS CONTROLLER -->
+            <div class="portal-tabs">
+                <button class="tab-trigger active" onclick="switchTab('coursesTab', this)" data-i18n="tab_courses">
+                    📚 Degree Programs
+                </button>
+                <button class="tab-trigger" onclick="switchTab('feesTab', this)" data-i18n="tab_fees">
+                    💰 Fee Estimator
+                </button>
+                <button class="tab-trigger" onclick="switchTab('placementsTab', this)" data-i18n="tab_placements">
+                    🚀 Placements Track
+                </button>
+            </div>
+
+            <!-- TAB 1: COURSES -->
+            <div class="tab-panel active" id="coursesTab">
+                <div class="courses-widget">
+                    <div class="categories-sidebar">
+                        <button class="sidebar-btn active" data-cat="btech" onclick="selectCourseCategory('btech', this)" data-i18n="cat_btech">
+                            B.Tech (Engineering)
+                        </button>
+                        <button class="sidebar-btn" data-cat="mtech" onclick="selectCourseCategory('mtech', this)" data-i18n="cat_mtech">
+                            M.Tech (Postgraduate)
+                        </button>
+                        <button class="sidebar-btn" data-cat="management" onclick="selectCourseCategory('management', this)" data-i18n="cat_management">
+                            MBA & MCA Programs
+                        </button>
+                    </div>
+
+                    <div class="courses-detail-pane" id="coursesDetailPane">
+                        <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;" class="text-gradient-brand">
+                            B.Tech Programs (Undergraduate - 4 Years)
+                        </h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                            JNTUK Autonomous curriculum aligned with industry 4.0 standards. EAMCET Counselling Code: QISE.
+                        </p>
+                        <div class="courses-tag-grid">
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about Computer Science Engineering course')">
+                                Computer Science & Engineering (CSE)
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about AI and Machine Learning course')">
+                                CSE - Artificial Intelligence & ML
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about Data Science course')">
+                                CSE - Data Science
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about IoT and Cyber Security course')">
+                                CSE - IoT & Cyber Security
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about Electronics and Communication course')">
+                                Electronics & Communication (ECE)
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about Electrical Engineering course')">
+                                Electrical & Electronics (EEE)
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about Information Technology course')">
+                                Information Technology (IT)
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about Civil Engineering course')">
+                                Civil Engineering
+                            </div>
+                            <div class="course-tag" onclick="sendQuickQuery('Tell me details about Mechanical Engineering course')">
+                                Mechanical Engineering
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: FEES CALCULATOR -->
+            <div class="tab-panel" id="feesTab">
+                <div class="dashboard-grid">
+                    <div class="glass-card fee-estimator-card" style="padding: 2rem;">
+                        <h3 class="text-gradient-brand" data-i18n="fee_calc_title">Annual Fee Calculator</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);" data-i18n="fee_calc_sub">
+                            Estimate tuition fee and optional hostel/transport facilities.
+                        </p>
+
+                        <div class="input-group">
+                            <label class="input-label" data-i18n="fee_select_label">Select Degree & Course</label>
+                            <select class="estimator-select" id="feeCourseSelect" onchange="updateFeeCalculation()">
+                                <option value="btech" data-i18n="fee_opt_btech">B.Tech (Regular / Specialization) - 4 Years</option>
+                                <option value="mtech" data-i18n="fee_opt_mtech">M.Tech (Postgraduate Specialization) - 2 Years</option>
+                                <option value="mbamca" data-i18n="fee_opt_mbamca">MBA / MCA Professional Degrees - 2 Years</option>
+                            </select>
+                        </div>
+
+                        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                            <label class="estimator-checkbox-group">
+                                <input type="checkbox" class="estimator-checkbox" id="feeHostelCheck" onchange="updateFeeCalculation()">
+                                <span data-i18n="fee_hostel_check">Hostel Facility (₹75,000/yr)</span>
+                            </label>
+                            <label class="estimator-checkbox-group">
+                                <input type="checkbox" class="estimator-checkbox" id="feeBusCheck" onchange="updateFeeCalculation()">
+                                <span data-i18n="fee_bus_check">Campus Transport (₹18,000/yr)</span>
+                            </label>
+                        </div>
+
+                        <div class="fees-breakdown-box">
+                            <div class="breakdown-row">
+                                <span data-i18n="fee_row_tuition">Tuition Fee (Annual):</span>
+                                <span id="lblTuitionFee">₹52,000</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span data-i18n="fee_row_hostel">Hostel & Mess Charge:</span>
+                                <span id="lblHostelFee">₹0</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span data-i18n="fee_row_bus">Bus Transport Fee:</span>
+                                <span id="lblBusFee">₹0</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span data-i18n="fee_row_total">Estimated Total Annual Cost:</span>
+                                <span id="lblTotalAnnualFee" class="text-gradient-brand">₹52,000</span>
+                            </div>
+                            <div class="fee-meter-bar">
+                                <div class="fee-meter-fill" id="feeMeterFill" style="width: 35%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h3 class="text-gradient-brand" style="margin-bottom: 1rem;" data-i18n="schol_title">Scholarships & Financial Aid</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;" data-i18n="schol_desc">
+                            Eligible candidates can avail full fee reimbursement under government scheme Jagananna Vidya Deevena (JVD).
+                        </p>
+
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.88rem;">
+                            <li style="display: flex; gap: 0.5rem; align-items: center;">
+                                <span style="color: var(--color-success);">✓</span> <span data-i18n="schol_1">AP EAMCET Convenor Quota Fee Subsidies</span>
+                            </li>
+                            <li style="display: flex; gap: 0.5rem; align-items: center;">
+                                <span style="color: var(--color-success);">✓</span> <span data-i18n="schol_2">Merit-based waivers for top EAMCET rankers</span>
+                            </li>
+                            <li style="display: flex; gap: 0.5rem; align-items: center;">
+                                <span style="color: var(--color-success);">✓</span> <span data-i18n="schol_3">National Scholarship Portal (NSP) assistance</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: PLACEMENTS -->
+            <div class="tab-panel" id="placementsTab">
+                <div class="dashboard-grid" id="placements">
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h3 class="text-gradient-brand" data-i18n="pl_track_title">Placement Track Record</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.5rem; margin-bottom: 1.5rem;" data-i18n="pl_track_desc">
+                            Consistent high recruiter turnout year after year.
+                        </p>
+                        <div style="font-size: 2.8rem; font-weight: 800; font-family: var(--font-heading);" class="text-gradient-brand" data-i18n="pl_offers_val">
+                            824 Offers
+                        </div>
+                        <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;" data-i18n="pl_offers_sub">Recorded for recent batch</span>
+                    </div>
+
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h3 class="text-gradient-brand" data-i18n="pl_top_title">Top Package Offer</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.5rem; margin-bottom: 1.5rem;" data-i18n="pl_top_desc">
+                            Offered by multinational media giant DAZN.
+                        </p>
+                        <div style="font-size: 2.8rem; font-weight: 800; font-family: var(--font-heading);" class="text-gradient-accent">
+                            10.0 LPA
+                        </div>
+                        <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;" data-i18n="pl_top_sub">Highest Salary Package</span>
+                    </div>
+                </div>
+
+                <!-- Recruiter Companies Infinite Scroller -->
+                <div class="placement-companies-scroller" style="margin-top: 2.5rem;">
+                    <div class="companies-track">
+                        <div class="company-pill">Tech Mahindra (125 Offers)</div>
+                        <div class="company-pill">Surya Tech Solutions (97 Offers)</div>
+                        <div class="company-pill">BYD Auto (65 Offers)</div>
+                        <div class="company-pill">Infosys</div>
+                        <div class="company-pill">TCS</div>
+                        <div class="company-pill">Cognizant</div>
+                        <div class="company-pill">Capgemini</div>
+                        <div class="company-pill">HCL Technologies</div>
+                        <div class="company-pill">CGI</div>
+                        <div class="company-pill">Genpact</div>
+                        <!-- Duplicate full set for Seamless -50% Marquee Loop -->
+                        <div class="company-pill">Tech Mahindra (125 Offers)</div>
+                        <div class="company-pill">Surya Tech Solutions (97 Offers)</div>
+                        <div class="company-pill">BYD Auto (65 Offers)</div>
+                        <div class="company-pill">Infosys</div>
+                        <div class="company-pill">TCS</div>
+                        <div class="company-pill">Cognizant</div>
+                        <div class="company-pill">Capgemini</div>
+                        <div class="company-pill">HCL Technologies</div>
+                        <div class="company-pill">CGI</div>
+                        <div class="company-pill">Genpact</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAMPUS GALLERY -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span data-i18n="gal_title_prefix">World Class</span> <span class="text-gradient-brand" data-i18n="gal_title_accent">Campus Infrastructure</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="gal_subtitle">
+                    Sprawling 13-acre green campus equipped with modern laboratories, digital library, and sports arena.
+                </p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img class="gallery-card-img"
+                        src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1600&auto=format&fit=crop"
+                        alt="Main Administrative Building">
+                    <div class="gallery-card-overlay">
+                        <span class="gallery-card-title" data-i18n="gal_1">Main Administrative Block</span>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img class="gallery-card-img"
+                        src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1600&auto=format&fit=crop"
+                        alt="College Library">
+                    <div class="gallery-card-overlay">
+                        <span class="gallery-card-title" data-i18n="gal_2">Central Resource Library</span>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img class="gallery-card-img"
+                        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop"
+                        alt="Placements and graduation">
+                    <div class="gallery-card-overlay">
+                        <span class="gallery-card-title" data-i18n="gal_3">Graduation Convocation</span>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img class="gallery-card-img"
+                        src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?q=80&w=1600&auto=format&fit=crop"
+                        alt="Smart Classrooms">
+                    <div class="gallery-card-overlay">
+                        <span class="gallery-card-title" data-i18n="gal_4">Smart Learning Classrooms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-area">
+                        <div class="logo-monogram">QI</div>
+                        <div class="logo-text-group">
+                            <span class="logo-text" data-i18n="logo_title">QIS COLLEGE</span>
+                            <span class="logo-sub" data-i18n="logo_sub">Engineering & Tech</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc" data-i18n="footer_desc">
+                        Autonomous institution under JNTUK. NAAC A+ Grade accredited. Dedicated to technical excellence since 1998.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title" data-i18n="footer_quick">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link-item"><a href="/about.html" data-i18n="footer_about_qis">About QISCET</a></li>
+                        <li class="footer-link-item"><a href="#portal" data-i18n="footer_programs">Degree Programs</a></li>
+                        <li class="footer-link-item"><a href="#placements" onclick="openPlacementsTab(event)" data-i18n="footer_placement_cell">Placement Cell</a></li>
+                        <li class="footer-link-item"><a href="#gallery" data-i18n="footer_infra">Campus Infrastructure</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title" data-i18n="footer_admissions">Admissions</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link-item"><a href="#" onclick="event.preventDefault(); sendQuickQuery('EAMCET code details')" data-i18n="footer_eamcet">EAMCET Code: QISE</a></li>
+                        <li class="footer-link-item"><a href="#" onclick="event.preventDefault(); sendQuickQuery('Management Quota Admission')" data-i18n="footer_mgmt_quota">Management Quota</a></li>
+                        <li class="footer-link-item"><a href="#" onclick="event.preventDefault(); sendQuickQuery('Hostel fee and facilities')" data-i18n="footer_hostels">Hostels & Amenities</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title" data-i18n="footer_contact">Campus Contact</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link-item" data-i18n="footer_addr1">📍 Vengamukkapalem, Ongole</li>
+                        <li class="footer-link-item" data-i18n="footer_addr2">Prakasam Dist, AP - 523272</li>
+                        <li class="footer-link-item">📞 +91 92464 19542</li>
+                        <li class="footer-link-item">✉️ principal@qiscet.edu.in</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div data-i18n="footer_rights">© 2026 QIS College of Engineering and Technology. All Rights Reserved.</div>
+                <div><span data-i18n="footer_powered">Powered by</span> <strong class="text-gradient-brand" data-i18n="footer_engine">QIS AI Engine</strong></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHATBOT LAUNCHER FAB BUTTON -->
+    <div class="chat-fab-container" id="chatFabContainer">
+        <button class="chat-fab" onclick="toggleChat()">
+            <span data-i18n="chat_fab">💬 Ask QIS AI</span>
+        </button>
+    </div>
+
+    <!-- CHAT OVERLAY BACKDROP -->
+    <div class="chat-overlay" id="chatOverlay" onclick="toggleChat()"></div>
+
+    <!-- FLOATING CHAT PANEL -->
+    <div class="chat-panel" id="chatPanel">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="chat-title-group">
+                <div class="chat-avatar">Q</div>
+                <div class="chat-name-wrap">
+                    <span class="chat-bot-title">QIS AI</span>
+                    <span class="chat-bot-subtitle" data-i18n="chat_subtitle">Universal Companion & Campus Assistant</span>
+                </div>
+            </div>
+
+            <div class="chat-header-actions">
+                <button type="button" class="lang-picker-trigger" onclick="openLangModal()">
+                    <span id="langTriggerLabel">🌐 Auto</span>
+                </button>
+                <button class="chat-action-btn" onclick="openKeyModal()" title="API Key & Model Updater / Speed Settings">
+                    <span style="font-size: 1rem;">🔑</span>
+                </button>
+                <button class="chat-action-btn" onclick="startNewChat()" title="Start New Chat Session">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                    </svg>
+                </button>
+                <button class="chat-action-btn" onclick="toggleFullscreen()" title="Toggle Expand Screen">
+                    <svg class="icon-svg" id="fullscreenIcon" viewBox="0 0 24 24">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                </button>
+                <button class="chat-action-btn" onclick="toggleChat()" title="Minimize Window">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Language Modal Overlay -->
+        <div class="lang-modal" id="langModal">
+            <div class="lang-modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <h3 style="font-size: 1.1rem;" class="text-gradient-brand" data-i18n="chat_lang_title">Select Response Language</h3>
+                    <button type="button" class="file-preview-remove" onclick="closeLangModal()">✕</button>
+                </div>
+                <p style="font-size: 0.78rem; color: var(--text-secondary);" data-i18n="chat_lang_sub">
+                    Choose your preferred language or leave on Auto-Detect.
+                </p>
+                <div class="lang-grid" id="langGridContainer">
+                    <!-- Loaded dynamically by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- API KEY & MODEL UPDATER MODAL -->
+        <div class="key-modal" id="keyModal">
+            <div class="key-modal-content">
+                <div class="key-modal-header">
+                    <div class="key-modal-title-wrap">
+                        <span class="key-icon-badge">⚡</span>
+                        <div>
+                            <h3 class="key-modal-title">AI Key & Engine Updater</h3>
+                            <p class="key-modal-subtitle">Configure OpenRouter or Google Gemini Key for Fast AI</p>
+                        </div>
+                    </div>
+                    <button type="button" class="file-preview-remove" onclick="closeKeyModal()">✕</button>
+                </div>
+
+                <!-- Connection status bar -->
+                <div class="key-status-bar" id="keyStatusBar">
+                    <div class="status-indicator-dot" id="keyStatusDot"></div>
+                    <span id="keyStatusText">Checking connection...</span>
+                    <span class="key-latency-pill" id="keyLatencyPill" style="display: none;">0ms</span>
+                </div>
+
+                <!-- Key input field -->
+                <div class="key-form-group">
+                    <label class="key-field-label">API Key (OpenRouter or Google Gemini):</label>
+                    <div class="key-input-wrapper">
+                        <input type="password" id="inputApiKey" class="key-text-input" placeholder="Paste sk-or-... or AIzaSy... key" autocomplete="off" />
+                        <button type="button" class="key-toggle-show" onclick="toggleKeyVisibility()" title="Show/Hide Key">👁️</button>
+                    </div>
+                    <div class="key-helper-text">
+                        ✨ OpenRouter (free/paid) or Google Gemini API keys are supported directly.
+                    </div>
+                </div>
+
+                <!-- Model selection -->
+                <div class="key-form-group">
+                    <label class="key-field-label">Preferred Model / Speed Mode:</label>
+                    <select id="selectModel" class="key-select-input" onchange="handleModelPresetChange(this.value)">
+                        <option value="nvidia/nemotron-3.5-lightning:free">⚡ NVIDIA Nemotron 3.5 Lightning (Free, Ultra Fast)</option>
+                        <option value="nvidia/nemotron-3.5-super-vl:free">👁️ NVIDIA Nemotron 3.5 Super VL (Free, Vision + Text)</option>
+                        <option value="nvidia/nemotron-3-ultra-550b-a55b:free">🧠 NVIDIA Nemotron 3 Ultra 550B (Free, High IQ)</option>
+                        <option value="google/gemma-4-26b-a4b-it:free">⚡ Google Gemma 4 26B (Free, Vision + Text)</option>
+                        <option value="google/gemma-4-31b-it:free">⚡ Google Gemma 4 31B (Free, Vision + Text)</option>
+                        <option value="recursive/flint-v1.1:free">🧩 Recursive Flint v1.1 (Free)</option>
+                        <option value="gemini-2.0-flash">🚀 Google Gemini 2.0 Flash (Gemini Key Required)</option>
+                        <option value="meta-llama/llama-3.3-70b-instruct">💎 Meta Llama 3.3 70B (OpenRouter Credits)</option>
+                        <option value="custom">🛠️ Custom Model ID...</option>
+                    </select>
+                    <input type="text" id="inputCustomModel" class="key-text-input" style="display: none; margin-top: 0.5rem;" placeholder="e.g. qwen/qwen-2.5-72b-instruct" />
+                </div>
+
+                <!-- Alert Feedback Box -->
+                <div class="key-alert-box" id="keyAlertBox" style="display: none;"></div>
+
+                <!-- Modal Actions -->
+                <div class="key-modal-actions">
+                    <button type="button" class="key-btn key-btn-secondary" onclick="testCurrentKey()" id="btnTestKey">
+                        <span>⚡</span> <span>Test Ping</span>
+                    </button>
+                    <button type="button" class="key-btn key-btn-primary" onclick="saveAndApplyKey()" id="btnSaveKey">
+                        <span>💾</span> <span>Save & Apply</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat messages view -->
+        <div class="chat-messages-container" id="chatMsgContainer">
+            <!-- Messages load here -->
+        </div>
+
+        <!-- Quick suggestion chips -->
+        <div class="chat-chips-area">
+            <div class="chat-chip" onclick="sendQuickQuery('కోర్సులు మరియు సీట్ల వివరాలు చెప్పండి (Courses list)')" data-i18n="chip_courses">B.Tech Courses</div>
+            <div class="chat-chip" onclick="sendQuickQuery('BTech fees entha unnay? (Fee structure details)')" data-i18n="chip_fees">Fees</div>
+            <div class="chat-chip" onclick="sendQuickQuery('placements ela unnay? Highest package entha?')" data-i18n="chip_placements">Placements</div>
+            <div class="chat-chip" onclick="sendQuickQuery('hostel facility and yearly fee entha?')" data-i18n="chip_hostel">Hostel</div>
+            <div class="chat-chip" onclick="sendQuickQuery('EAMCET counseling code and admissions process details')" data-i18n="chip_admissions">Admissions</div>
+            <div class="chat-chip" onclick="sendQuickQuery('college location and phone contact details')" data-i18n="chip_contact">Contact</div>
+        </div>
+
+        <!-- Inputs bar -->
+        <div class="chat-input-area">
+            <div class="file-attachment-preview" id="fileAttachmentPreview" style="display: none;"></div>
+            <div class="chekro-predictive-bar" id="chekroPredictiveBar" style="display: none;">
+                <span class="chekro-predict-label" data-i18n="chat_predict_label">⚡ CHEKRO Predict:</span>
+                <span class="chekro-predict-text" id="chekroPredictText" onclick="applyChekroPrediction()"></span>
+                <span class="chekro-predict-hint" data-i18n="chat_predict_hint">(Press Tab ↹ or click to complete)</span>
+            </div>
+            <form class="chat-input-form" id="chatInputForm" onsubmit="handleChatSubmit(event)">
+                <input type="file" id="chatFileInput" style="display: none;" onchange="handleFileSelected(event)"
+                    accept="image/*,.txt,.md,.json,.csv,.js,.ts,.jsx,.tsx,.py,.html,.css,.sql,.cpp,.c,.java">
+                <button type="button" class="chat-upload-btn" onclick="document.getElementById('chatFileInput').click()"
+                    title="Upload Image, Text or Code file">📎</button>
+                <input class="chat-text-input" type="text" id="chatInput"
+                    placeholder="Type keyword (e.g., fee, python, placement) or question..." data-i18n-placeholder="chat_placeholder" autocomplete="off"
+                    oninput="handleChekroInputChange(this.value)"
+                    onkeydown="if(event.key === 'Tab' && currentActivePrediction) { event.preventDefault(); applyChekroPrediction(); }">
+                <button class="chat-send-btn" type="submit" id="chatSendBtn">
+                    <svg class="icon-svg" style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+            <div class="chat-disclaimer" data-i18n="chat_disclaimer">CHEKRO AI Architecture. Next-Token & Predictive Context Expansion. Made by Chakri.</div>
+        </div>
+    </div>
+
+    <!-- MODULAR SCRIPT ARCHITECTURE (Organized in File Explorer & Outline) -->
+    <script src="js/collegeKnowledgeBase.js"></script>
+    <script src="js/teluguNlpService.js"></script>
+    <script src="js/userMemoryService.js"></script>
+    <script src="js/weatherService.js"></script>
+    <script src="js/chekroEngine.js"></script>
+    <script src="js/env.js"></script>
+    <script src="js/chatbotCore.js"></script>
+    <script src="js/siteI18n.js"></script>
+
+    <!-- Page UI Tab Switcher -->
+    <script>
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('active'));
+
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function openPlacementsTab(e) {
+            if (e) e.preventDefault();
+            const triggers = document.querySelectorAll('.tab-trigger');
+            switchTab('placementsTab', triggers[2]);
+            const portalEl = document.getElementById('portal');
+            if (portalEl) portalEl.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Open Placements tab if navigated via #placements hash (e.g. from about.html)
+        if (window.location.hash === '#placements') {
+            window.addEventListener('DOMContentLoaded', () => openPlacementsTab());
+        }
+
+        // Header Background Scroll Effect + Active Nav Scrollspy
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('siteHeader');
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            const galleryEl = document.getElementById('gallery');
+            const portalEl = document.getElementById('portal');
+            const navLinks = document.querySelectorAll('.main-nav .nav-link');
+            let activeHref = '#about';
+            if (galleryEl && galleryEl.getBoundingClientRect().top <= 160) {
+                activeHref = '#gallery';
+            } else if (portalEl && portalEl.getBoundingClientRect().top <= 160) {
+                const plActive = document.getElementById('placementsTab')?.classList.contains('active');
+                activeHref = plActive ? '#placements' : '#portal';
+            }
+            navLinks.forEach(link => {
+                if (link.getAttribute('href')?.startsWith('#')) {
+                    link.classList.toggle('active', link.getAttribute('href') === activeHref);
+                }
+            });
+        });
+
+        // Background Slideshow Crossfader
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-img');
+        if (slides.length > 0) {
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 6000);
+        }
+    </script>
+</body>
+
+</html>

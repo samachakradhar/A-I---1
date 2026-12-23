@@ -1,6 +1,6 @@
-# 🚀 QIS Bot Portal — React + Vite AI Portal
+# 🚀 QIS College AI Assistant Portal (QIS AI)
 
-A modern, high-performance web application and AI assistant portal for **QIS College of Engineering and Technology (QISCET)** built with **React 18**, **Vite**, and **OpenRouter AI Streaming API** with advanced **Multilingual Telugu NLP** capabilities.
+Full-stack AI portal for **QIS College of Engineering and Technology (QISCET Autonomous)** featuring a **FastAPI streaming backend**, a **static HTML/CSS/JS portal**, and an optional **React 18 + Vite frontend** — all with **Multilingual Telugu/Indic NLP**, **dark & light themes**, **live weather greetings**, **real-time tech/Wikipedia intelligence**, and **secure backend-proxied API key management**.
 
 ---
 
@@ -8,94 +8,87 @@ A modern, high-performance web application and AI assistant portal for **QIS Col
 
 ```
 Qisbot/
-├── index.html                  # Vite HTML entry point
-├── package.json                # Project dependencies and scripts
-├── vite.config.js              # Vite configuration
-├── README.md                   # Documentation
-└── src/
-    ├── main.jsx                # Application root mounting script
-    ├── App.jsx                 # Master application layout
-    ├── styles/
-    │   └── index.css           # Design system tokens, glassmorphism UI & keyframe animations
-    ├── data/
-    │   ├── collegeKnowledgeBase.js  # QIS College Knowledge Base context & prompt system
-    │   ├── courseData.js            # Degree categories & course listings
-    │   └── placementsData.js        # Placement statistics & recruiter partner list
-    ├── services/
-    │   ├── aiService.js        # OpenRouter AI streaming client with 20-message context loop
-    │   └── nlpEngine.js        # Telugu Script & Tenglish intent analyzer
-    └── components/
-        ├── Header.jsx          # Navigation header with scroll state detector
-        ├── Hero.jsx            # Hero section with slideshow background & stat capsules
-        ├── CampusGallery.jsx   # Campus life image grid with hover zoom overlays
-        ├── Footer.jsx          # Contact details, location, and copyright
-        ├── InteractivePortal/
-        │   ├── InteractivePortal.jsx  # Main container tabs
-        │   ├── CourseBrowser.jsx      # Degree explorer with instant query triggers
-        │   ├── FeePlanner.jsx         # Dynamic fee breakdown calculator & progress meter
-        │   └── PlacementsDashboard.jsx# Recruiter metrics & infinite marquee scroller
-        └── Chatbot/
-            ├── ChatbotWidget.jsx      # Master chatbot panel & floating trigger button
-            ├── ChatHeader.jsx         # Header with language picker & modal controls
-            ├── ChatMessages.jsx       # Scrollable message list manager
-            ├── ChatMessageItem.jsx    # Message bubble renderer with interactive follow-up chips
-            ├── ChatChips.jsx          # Suggested query chips bar
-            ├── ChatInput.jsx          # Text input form
-            ├── LanguageModal.jsx      # Output language selection modal
-            └── SettingsModal.jsx      # OpenRouter API Key configuration modal
+├── run_app.py                      # One-command launcher (checks port & starts FastAPI)
+├── backend/
+│   ├── main.py                     # FastAPI server, SSE streaming, Gemini/OpenRouter cascade
+│   ├── live_intel.py               # Cached Hacker News, Google News RSS & Wikipedia helper
+│   ├── requirements.txt            # Python dependencies
+│   └── .env.example                # Backend environment template
+├── frontend/
+│   ├── portal.html                 # Main static portal served at http://localhost:8000/
+│   ├── about.html                  # Institutional overview page served at /about.html
+│   ├── css/styles.css              # Design system with full dark & light mode themes
+│   ├── js/                         # Modular static portal scripts (env.js has NO secrets)
+│   ├── index.html                  # React + Vite entry point
+│   ├── package.json                # React + Vite scripts & dependencies
+│   ├── vite.config.js              # Dev server with /api proxy to backend
+│   ├── .env.example                # Non-secret frontend env template
+│   └── src/                        # React 18 components, services, data & styles
+└── .vscode/launch.json             # Run backend or open portal in Chrome
 ```
 
 ---
 
-## 🛠️ Features
+## ⚡ Quick Start (Recommended — Full Portal + Backend)
 
-- **Multilingual Telugu NLP AI Engine**: Supports queries in native **Telugu Script (తెలుగు)**, **Tenglish** (Romanized Telugu), **Hindi**, **Tamil**, **Kannada**, **Spanish**, and **English**.
-- **Conversational Looping Memory**: Retains up to 20 messages of context history to answer follow-up queries seamlessly until the goal is completed.
-- **Interactive Action Chips**: Generates clickable follow-up question chips (`💡`) inside bot responses for single-tap navigation.
-- **Dynamic Fee Planner**: Real-time tuition, hostel, and deposit calculator with visual progress meter.
-- **Interactive Course Browser**: Browse B.Tech, M.Tech, MBA, MCA, and BCA programs and click any branch tag to chat directly with QIS Bot.
-- **Placement Marquee**: Infinite smooth scrolling recruiter partner scroller showing 824+ offers and 10 LPA highest package.
-- **Glassmorphism UI Design System**: Dark theme styled with custom CSS properties, smooth animations, and Google Fonts (`Outfit` & `Plus Jakarta Sans`).
+1. Install Python dependencies (Python 3.10+):
+   ```bash
+   pip install -r backend/requirements.txt
+   ```
+2. Configure your API key in `backend/.env` (copy from `backend/.env.example`):
+   ```env
+   OPENROUTER_API_KEY=your_openrouter_api_key_here
+   # Optional: GEMINI_API_KEY=your_google_gemini_api_key_here
+   DEFAULT_MODEL=nvidia/nemotron-3.5-lightning:free
+   FALLBACK_MODELS=nvidia/nemotron-3.5-super-vl:free,nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-26b-a4b-it:free,google/gemma-4-31b-it:free
+   PORT=8000
+   ```
+3. Launch the portal:
+   ```bash
+   python run_app.py
+   ```
+   (If port `8000` is occupied by another app, run `$env:PORT=8001; python run_app.py` in PowerShell.)
+4. Open **http://localhost:8000** (API docs at **http://localhost:8000/docs**).
 
 ---
 
-## 💻 Local Development Setup
+## ⚛️ Running the React + Vite Frontend (Optional)
 
-1. Make sure **Node.js** (v18+) is installed on your computer.
-2. Open terminal in the project directory (`c:\Users\samal\OneDrive\Desktop\python\Qisbot`).
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Start local development server:
-   ```bash
-   npm run dev
-   ```
-5. Open the local server URL displayed in terminal (usually `http://localhost:5173`).
-
----
-
-## 🚀 Building & Deployment
-
-### Build for Production
+In a separate terminal while the backend is running:
 ```bash
+cd frontend
+npm install
+npm run dev
+```
+Open **http://localhost:5173** — `/api/*` requests are proxied automatically to the FastAPI backend.
+
+Build for production:
+```bash
+cd frontend
 npm run build
 ```
-This generates optimized production files in the `dist/` directory.
 
-### Deploy to Vercel
-1. Install Vercel CLI or connect your GitHub repository to [Vercel](https://vercel.com).
-2. Set root directory to `./`.
-3. Build command: `npm run build`
-4. Output directory: `dist`
+---
 
-### Deploy to Netlify
-1. Connect your repository to [Netlify](https://netlify.com).
-2. Build command: `npm run build`
-3. Publish directory: `dist`
+## 🔐 Security Notes
+
+- API keys live **only** in `backend/.env` (git-ignored) and server memory — never bundled into `frontend/js/env.js` or `VITE_*` variables.
+- `/api/update-key` accepts changes only from loopback (`localhost` / `127.0.0.1`).
+- CORS is restricted to local development origins by default (configure additional origins via `CORS_ORIGINS`).
+- Markdown rendering protects code blocks from corruption and sanitizes URLs to block `javascript:` links.
+
+---
+
+## ✨ Key Features
+
+- **Fast OpenRouter Free-Tier Cascade**: Verified live models with reasoning disabled on supported Nemotron endpoints (~1.3s response) and automatic vision routing (`nvidia/nemotron-3.5-super-vl:free`) when uploading images.
+- **Google Gemini Support**: Drop in an `AIzaSy...` key for direct Gemini streaming (`streamGenerateContent?alt=sse`).
+- **Multilingual Indic NLP**: Auto-detects Telugu script, Tenglish, Hindi, Tamil, Kannada, Malayalam, Bengali, Gujarati, and English.
+- **Full Dark & Light Mode**: Complete theme support across both the static portal and React app.
+- **Interactive Portal**: Course explorer, APHERMC-aligned fee calculator, and seamless placement recruiter marquee.
+- **Safe File Attachments & Copyable Code Blocks**: Supports images, text, CSV, JSON, and source code files with protected syntax rendering and one-click copy.
 
 ---
 
 ## 📜 License
-&copy; 2026 QIS College of Engineering and Technology. All rights reserved.
-Created by Chakri.
+© 2026 QIS College of Engineering and Technology. Made by Chakri.
