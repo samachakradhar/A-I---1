@@ -1,0 +1,139 @@
+name: Deploy Redesign Preview to GitHub Pages
+
+on:
+  push:
+    branches:
+      - redesign
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Combined Pages Artifact (legacy 709ac25 at / + redesign at /redesign/)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout redesign branch
+        uses: actions/checkout@v4
+        with:
+          ref: redesign
+          path: redesign-src
+          fetch-depth: 1
+
+      - name: Checkout original root website (pinned commit 709ac25, read-only)
+        uses: actions/checkout@v4
+        with:
+          ref: 709ac2595498231ff9ad49326d7d5faf9deec110
+          path: legacy-root-site
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: redesign-src/frontend/package-lock.json
+
+      - name: Install frontend dependencies from lockfile
+        working-directory: redesign-src/frontend
+        run: npm ci
+
+      - name: Build React/Vite redesign for /A-I---1/redesign/
+        working-directory: redesign-src/frontend
+        env:
+          GITHUB_PAGES: "true"
+          VITE_BASE_PATH: /A-I---1/redesign/
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || '' }}
+          VITE_DEFAULT_MODEL: ${{ vars.VITE_DEFAULT_MODEL || 'nvidia/nemotron-3.5-lightning:free' }}
+        run: npm run build
+
+      - name: Assemble combined site (_site/ = legacy 709ac25, _site/redesign/ = redesign dist)
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/redesign
+
+          # 1. Preserve the original root static website from commit 709ac25 verbatim
+          cp legacy-root-site/index.html _site/index.html
+          cp -r legacy-root-site/css _site/css
+          cp -r legacy-root-site/js _site/js
+
+          # 2. Add the new React/Vite redesign preview under /redesign/
+          cp -r redesign-src/frontend/dist/. _site/redesign/
+
+          # 3. Disable Jekyll so index.html, css/, js/, and redesign/ are served verbatim
+          touch _site/.nojekyll
+
+      - name: Validate combined artifact safety and asset paths
+        env:
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || '' }}
+        run: |
+          set -euo pipefail
+          test -f _site/index.html
+          test -f _site/css/styles.css
+          test -f _site/js/chatbotCore.js
+          test -f _site/js/chekroEngine.js
+          test -f _site/js/collegeKnowledgeBase.js
+          test -f _site/js/teluguNlpService.js
+          test -f _site/js/userMemoryService.js
+          test -f _site/js/weatherService.js
+          test -f _site/redesign/index.html
+          test -f _site/redesign/assets/qiscet-logo.png
+          test -f _site/.nojekyll
+
+          # Ensure root index.html is still the original static site (not Vite redesign build)
+          if grep -q "/A-I---1/redesign/" _site/index.html; then
+            echo "ERROR: root index.html appears to be overwritten by redesign build!" >&2
+            exit 1
+          fi
+          grep -q "css/styles.css" _site/index.html
+
+          # Ensure redesign index.html resolves built assets under /A-I---1/redesign/
+          grep -q "/A-I---1/redesign/assets/" _site/redesign/index.html
+
+          # Ensure no unprefixed /assets/ paths leaked into redesign HTML/JS/CSS
+          if grep -rnE --include='*.html' --include='*.js' --include='*.css' '["'\''`\(]/assets/' _site/redesign/; then
+            echo "ERROR: Unprefixed /assets/ path found in _site/redesign/!" >&2
+            exit 1
+          fi
+
+          # Ensure no localhost:8000 is baked into the bundle when VITE_BACKEND_URL is unset
+          if [ -z "${VITE_BACKEND_URL}" ] && grep -rq --include='*.js' "localhost:8000" _site/redesign/assets/; then
+            echo "ERROR: localhost:8000 found in _site/redesign/assets/ while VITE_BACKEND_URL is empty!" >&2
+            exit 1
+          fi
+
+          # Ensure no .env or env.js files leaked into published artifact
+          if find _site -name ".env*" -o -name "env.js" | grep -q .; then
+            echo "ERROR: Environment file found inside _site artifact!" >&2
+            exit 1
+          fi
+
+          echo "Combined Pages artifact validated successfully."
+          ls -la _site
+          ls -la _site/redesign
+          ls -la _site/redesign/assets
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy artifact to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
