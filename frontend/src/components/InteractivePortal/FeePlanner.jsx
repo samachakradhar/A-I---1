@@ -42,7 +42,7 @@ export default function FeePlanner() {
 
     return (
         <div className="dashboard-grid">
-            <div className="glass-card" style={{ padding: '2.25rem' }}>
+            <div className="glass-card portal-card-pad-lg">
                 <h3 style={{ marginBottom: '1.5rem', fontSize: '1.35rem' }}>{t('fee_calc_title')}</h3>
                 <div className="fee-estimator-card">
                     <div className="input-group">
@@ -88,10 +88,7 @@ export default function FeePlanner() {
                 </div>
             </div>
 
-            <div
-                className="glass-card"
-                style={{ padding: '2.25rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
-            >
+            <div className="glass-card portal-card-pad-lg fee-breakdown-card">
                 <div>
                     <h3 style={{ marginBottom: '1.5rem', fontSize: '1.35rem' }}>{t('fee_calc_title')}</h3>
                     <div className="fees-breakdown-box">

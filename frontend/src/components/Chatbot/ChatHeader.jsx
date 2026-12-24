@@ -14,7 +14,7 @@ export default function ChatHeader({
             <div className="chat-title-group">
                 <div className="chat-avatar" style={{ background: 'var(--color-primary)', color: '#F6F0E5', border: '1px solid var(--accent-gold, #D6B36A)', fontWeight: 800 }}>CK</div>
                 <div className="chat-name-wrap">
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                    <div className="chat-title-row">
                         <span className="chat-bot-title">CHEKRO AI Portal</span>
                         <span className="nlp-tag" id="nlpDetectedTag">CHEKRO v3.5</span>
                     </div>
@@ -28,23 +28,32 @@ export default function ChatHeader({
                     className="lang-picker-trigger"
                     onClick={onOpenLangModal}
                     title="Select Output Language"
+                    aria-label="Select output language"
                 >
                     <span>🌐 {langLabel || nlpLabel || 'Auto'}</span>
                 </button>
 
-                <button className="chat-action-btn" onClick={onStartNewChat} title="New Chat Session">
-                    <svg className="icon-svg" viewBox="0 0 24 24">
+                <button
+                    type="button"
+                    className="chat-action-btn"
+                    onClick={onStartNewChat}
+                    title="New Chat Session"
+                    aria-label="New chat session"
+                >
+                    <svg className="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
                 </button>
 
                 <button
-                    className="chat-action-btn"
+                    type="button"
+                    className="chat-action-btn chat-action-maximize"
                     onClick={onToggleMaximize}
                     title={isMaximized ? "Restore (Fit to Screen)" : "Maximize (Full Screen)"}
+                    aria-label={isMaximized ? "Restore chat window" : "Maximize chat window"}
                 >
-                    <svg className="icon-svg" viewBox="0 0 24 24">
+                    <svg className="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
                         {isMaximized ? (
                             <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
                         ) : (
@@ -53,8 +62,14 @@ export default function ChatHeader({
                     </svg>
                 </button>
 
-                <button className="chat-action-btn" onClick={onCloseChat} title="Close Chat">
-                    <svg className="icon-svg" viewBox="0 0 24 24">
+                <button
+                    type="button"
+                    className="chat-action-btn"
+                    onClick={onCloseChat}
+                    title="Close Chat"
+                    aria-label="Close chat"
+                >
+                    <svg className="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>

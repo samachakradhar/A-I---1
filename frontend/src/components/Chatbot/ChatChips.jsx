@@ -15,13 +15,14 @@ export default function ChatChips({ onSelectChip }) {
     return (
         <div className="chat-chips-area">
             {SUGGESTED_CHIPS.map(chip => (
-                <div
+                <button
+                    type="button"
                     key={chip.key}
                     className="chat-chip"
                     onClick={() => onSelectChip(chip.query)}
                 >
                     {t(chip.key)}
-                </div>
+                </button>
             ))}
         </div>
     );

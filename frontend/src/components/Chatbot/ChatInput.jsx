@@ -196,7 +196,7 @@ export default function ChatInput({ onSubmit, isLoading, onStopGeneration }) {
             {predictionText && (
                 <div className="chekro-predictive-bar">
                     <span className="chekro-predict-label">{t('chat_predict_label')}</span>
-                    <span className="chekro-predict-text" onClick={applyPrediction}>{predictionText}</span>
+                    <button type="button" className="chekro-predict-text" onClick={applyPrediction}>{predictionText}</button>
                     <span className="chekro-predict-hint">{t('chat_predict_hint')}</span>
                 </div>
             )}
@@ -214,6 +214,7 @@ export default function ChatInput({ onSubmit, isLoading, onStopGeneration }) {
                     className="chat-upload-btn"
                     onClick={() => fileInputRef.current && fileInputRef.current.click()}
                     title="Upload Image, Document or Code file"
+                    aria-label="Upload image, document or code file"
                 >
                     📎
                 </button>
@@ -226,6 +227,7 @@ export default function ChatInput({ onSubmit, isLoading, onStopGeneration }) {
                     onKeyDown={handleKeyDown}
                     disabled={isLoading}
                     autoComplete="off"
+                    enterKeyHint="send"
                 />
                 {isLoading ? (
                     <button
@@ -233,8 +235,9 @@ export default function ChatInput({ onSubmit, isLoading, onStopGeneration }) {
                         type="button"
                         onClick={onStopGeneration}
                         title="Click to stop answering immediately"
+                        aria-label="Stop response"
                     >
-                        <svg className="icon-svg" style={{ width: '1.1rem', height: '1.1rem' }} viewBox="0 0 24 24">
+                        <svg className="icon-svg" style={{ width: '1.1rem', height: '1.1rem' }} viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect>
                         </svg>
                     </button>
@@ -244,8 +247,9 @@ export default function ChatInput({ onSubmit, isLoading, onStopGeneration }) {
                         type="submit"
                         disabled={!inputValue.trim() && !attachedFile}
                         title="Send message"
+                        aria-label="Send message"
                     >
-                        <svg className="icon-svg" style={{ width: '1.1rem', height: '1.1rem' }} viewBox="0 0 24 24">
+                        <svg className="icon-svg" style={{ width: '1.1rem', height: '1.1rem' }} viewBox="0 0 24 24" aria-hidden="true">
                             <line x1="22" y1="2" x2="11" y2="13"></line>
                             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                         </svg>

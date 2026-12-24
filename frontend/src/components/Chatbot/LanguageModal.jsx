@@ -15,11 +15,17 @@ export default function LanguageModal({ isOpen, selectedLang, onSelectLanguage, 
     if (!isOpen) return null;
 
     return (
-        <div className="lang-modal active">
-            <div className="lang-modal-content">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+        <div
+            className="lang-modal active"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Output Language"
+            onClick={onClose}
+        >
+            <div className="lang-modal-content" onClick={(e) => e.stopPropagation()}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem', gap: '0.5rem' }}>
                     <h4 className="api-modal-title" style={{ marginBottom: 0 }}>🌐 Output Language</h4>
-                    <button className="chat-action-btn" onClick={onClose}>&times;</button>
+                    <button type="button" className="chat-action-btn" onClick={onClose} aria-label="Close language picker">&times;</button>
                 </div>
                 <p className="api-modal-desc">
                     Select your unique output language. All AI chatbot responses will be strictly generated in this selected language.
@@ -27,7 +33,8 @@ export default function LanguageModal({ isOpen, selectedLang, onSelectLanguage, 
 
                 <div className="lang-grid">
                     {LANGUAGES.map(lang => (
-                        <div
+                        <button
+                            type="button"
                             key={lang.key}
                             className={`lang-option-card ${selectedLang === lang.key ? 'selected' : ''}`}
                             onClick={() => onSelectLanguage(lang.key, lang.label)}
@@ -37,7 +44,7 @@ export default function LanguageModal({ isOpen, selectedLang, onSelectLanguage, 
                                 <span className="lang-main-name">{lang.label}</span>
                                 <span className="lang-native-name">{lang.native}</span>
                             </div>
-                        </div>
+                        </button>
                     ))}
                 </div>
             </div>

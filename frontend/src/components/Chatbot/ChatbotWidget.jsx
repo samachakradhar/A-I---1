@@ -23,6 +23,7 @@ export default function ChatbotWidget({ isOpen, onToggle, externalQuery }) {
     const [isLangModalOpen, setIsLangModalOpen] = useState(false);
     const [isMaximized, setIsMaximized] = useState(false);
     const abortControllerRef = useRef(null);
+    const panelRef = useRef(null);
 
     useEffect(() => {
         const map = {
@@ -70,6 +71,58 @@ export default function ChatbotWidget({ isOpen, onToggle, externalQuery }) {
         document.addEventListener('keydown', handleEsc);
         return () => document.removeEventListener('keydown', handleEsc);
     }, [isOpen, isLangModalOpen, onToggle]);
+
+    // Track mobile visualViewport so the input & send button stay visible above the virtual keyboard
+    useEffect(() => {
+        const panel = panelRef.current;
+        if (!isOpen || !panel) {
+            if (panel) {
+                panel.style.removeProperty('--qis-vvh');
+                panel.style.removeProperty('--qis-vvtop');
+            }
+            return undefined;
+        }
+
+        const isMobileSheet = () => window.innerWidth <= 767;
+        const prevOverflow = document.body.style.overflow;
+
+        const syncViewport = () => {
+            if (!isMobileSheet()) {
+                panel.style.removeProperty('--qis-vvh');
+                panel.style.removeProperty('--qis-vvtop');
+                document.body.style.overflow = prevOverflow;
+                return;
+            }
+            document.body.style.overflow = 'hidden';
+            const vv = window.visualViewport;
+            if (vv) {
+                panel.style.setProperty('--qis-vvh', `${Math.round(vv.height)}px`);
+                panel.style.setProperty('--qis-vvtop', `${Math.round(vv.offsetTop)}px`);
+            } else {
+                panel.style.removeProperty('--qis-vvh');
+                panel.style.removeProperty('--qis-vvtop');
+            }
+        };
+
+        syncViewport();
+        window.addEventListener('resize', syncViewport);
+        const vv = window.visualViewport;
+        if (vv) {
+            vv.addEventListener('resize', syncViewport);
+            vv.addEventListener('scroll', syncViewport);
+        }
+
+        return () => {
+            document.body.style.overflow = prevOverflow;
+            window.removeEventListener('resize', syncViewport);
+            if (vv) {
+                vv.removeEventListener('resize', syncViewport);
+                vv.removeEventListener('scroll', syncViewport);
+            }
+            panel.style.removeProperty('--qis-vvh');
+            panel.style.removeProperty('--qis-vvtop');
+        };
+    }, [isOpen]);
 
     const handleStopGeneration = () => {
         if (abortControllerRef.current) {
@@ -216,17 +269,28 @@ export default function ChatbotWidget({ isOpen, onToggle, externalQuery }) {
 
     return (
         <>
-            {/* FAB Trigger button */}
-            <div className="chat-fab-container">
-                <button className="chat-fab" onClick={() => onToggle()} title="Toggle QIS Chatbot">
-                    <svg className="icon-svg" style={{ width: '1.5rem', height: '1.5rem' }} viewBox="0 0 24 24">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg>
+            {/* FAB Trigger button (bottom-center floating pill) */}
+            <div className={`chat-fab-container ${isOpen ? 'hidden' : ''}`} id="chatFabContainer">
+                <button
+                    type="button"
+                    className="chat-fab"
+                    onClick={() => onToggle()}
+                    title="Toggle QIS Chatbot"
+                    aria-label={t('chat_fab')}
+                >
+                    <span>{t('chat_fab')}</span>
                 </button>
             </div>
 
             {/* Chat popup panel */}
-            <div className={`chat-panel glass-card ${isOpen ? 'active' : ''} ${isMaximized ? 'fullscreen' : ''}`} id="chatPanel">
+            <div
+                ref={panelRef}
+                className={`chat-panel glass-card ${isOpen ? 'active' : ''} ${isMaximized ? 'fullscreen' : ''}`}
+                id="chatPanel"
+                role="dialog"
+                aria-label="QIS AI Chat"
+                aria-hidden={!isOpen}
+            >
                 <ChatHeader
                     nlpLabel={langLabel}
                     langLabel={langLabel}

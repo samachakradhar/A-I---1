@@ -5,9 +5,9 @@ import { useSiteLanguage } from '../../context/LanguageContext';
 export default function PlacementsDashboard() {
     const { t } = useSiteLanguage();
     return (
-        <div className="glass-card" style={{ padding: '2.25rem' }}>
+        <div className="glass-card portal-card-pad-lg">
             <div className="placements-top-grid">
-                <div style={{ textAlign: 'left' }}>
+                <div className="placements-intro">
                     <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--color-primary-light)', fontWeight: 700, letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
                         {t('nav_placements')}
                     </span>
@@ -17,21 +17,21 @@ export default function PlacementsDashboard() {
                     </p>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-glass)', borderRadius: '16px', padding: '1.25rem', textAlign: 'center' }}>
-                        <span style={{ fontSize: '1.75rem', fontWeight: 800, fontFamily: 'var(--font-heading)', color: 'var(--text-primary)', display: 'block' }}>
+                <div className="placements-kpi-grid">
+                    <div className="placements-kpi-card">
+                        <span className="placements-kpi-val">
                             {PLACEMENTS_DATA.totalOffers}
                         </span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
+                        <span className="placements-kpi-lbl">
                             {t('pl_offers_sub')}
                         </span>
                     </div>
 
-                    <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-glass)', borderRadius: '16px', padding: '1.25rem', textAlign: 'center' }}>
-                        <span style={{ fontSize: '1.75rem', fontWeight: 800, fontFamily: 'var(--font-heading)', color: 'var(--text-primary)', display: 'block' }}>
+                    <div className="placements-kpi-card">
+                        <span className="placements-kpi-val">
                             {PLACEMENTS_DATA.highestPackage}
                         </span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
+                        <span className="placements-kpi-lbl">
                             {t('pl_top_sub')}
                         </span>
                     </div>

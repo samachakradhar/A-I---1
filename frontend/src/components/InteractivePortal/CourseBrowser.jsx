@@ -10,22 +10,25 @@ export default function CourseBrowser({ onSelectCourseQuery }) {
     const descKey = activeCategory === 'btech' ? 'course_btech_desc' : (activeCategory === 'mtech' ? 'course_mtech_desc' : 'course_mgmt_desc');
 
     return (
-        <div className="glass-card" style={{ padding: '2rem' }}>
+        <div className="glass-card portal-card-pad">
             <div className="courses-widget">
                 <div className="categories-sidebar">
                     <button
+                        type="button"
                         className={`sidebar-btn ${activeCategory === 'btech' ? 'active' : ''}`}
                         onClick={() => setActiveCategory('btech')}
                     >
                         {t('cat_btech')}
                     </button>
                     <button
+                        type="button"
                         className={`sidebar-btn ${activeCategory === 'mtech' ? 'active' : ''}`}
                         onClick={() => setActiveCategory('mtech')}
                     >
                         {t('cat_mtech')}
                     </button>
                     <button
+                        type="button"
                         className={`sidebar-btn ${activeCategory === 'other' ? 'active' : ''}`}
                         onClick={() => setActiveCategory('other')}
                     >
@@ -42,13 +45,14 @@ export default function CourseBrowser({ onSelectCourseQuery }) {
                     </p>
                     <div className="courses-tag-grid">
                         {category.list.map(course => (
-                            <span
+                            <button
+                                type="button"
                                 key={course}
                                 className="course-tag"
                                 onClick={() => onSelectCourseQuery(`Tell me about the ${course} branch details, specialities, faculty, projects, and placements data.`)}
                             >
                                 {course}
-                            </span>
+                            </button>
                         ))}
                     </div>
                 </div>

@@ -22,6 +22,7 @@ export default function InteractivePortal({ onSelectCourseQuery }) {
 
                 <div className="portal-tabs">
                     <button
+                        type="button"
                         className={`tab-trigger ${activeTab === 'courses' ? 'active' : ''}`}
                         onClick={() => setActiveTab('courses')}
                     >
@@ -29,6 +30,7 @@ export default function InteractivePortal({ onSelectCourseQuery }) {
                     </button>
 
                     <button
+                        type="button"
                         className={`tab-trigger ${activeTab === 'fees' ? 'active' : ''}`}
                         onClick={() => setActiveTab('fees')}
                     >
@@ -36,6 +38,7 @@ export default function InteractivePortal({ onSelectCourseQuery }) {
                     </button>
 
                     <button
+                        type="button"
                         className={`tab-trigger ${activeTab === 'placements' ? 'active' : ''}`}
                         onClick={() => setActiveTab('placements')}
                     >

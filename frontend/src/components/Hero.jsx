@@ -44,7 +44,7 @@ export default function Hero({ onOpenChat }) {
             {/* Hero Main Content */}
             <section className="hero-section" id="home">
                 <div className="container hero-grid">
-                    <div style={{ textAlign: 'left' }}>
+                    <div className="hero-content-col">
                         <div className="hero-badge">
                             <span>{t('hero_badge')}</span>
                         </div>
@@ -63,7 +63,7 @@ export default function Hero({ onOpenChat }) {
                                     <polyline points="12 5 19 12 12 19"></polyline>
                                 </svg>
                             </a>
-                            <button className="btn btn-secondary" onClick={() => onOpenChat(true)}>
+                            <button type="button" className="btn btn-secondary" onClick={() => onOpenChat(true)}>
                                 <span>{t('hero_cta_chat')}</span>
                             </button>
                         </div>
