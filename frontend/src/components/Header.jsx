@@ -65,7 +65,7 @@ export default function Header({ onOpenChat }) {
                 <div className="header-left">
                     <a href="#home" className="logo-area">
                         <img
-                            src="/assets/qiscet-logo.png"
+                            src={`${import.meta.env.BASE_URL}assets/qiscet-logo.png`}
                             alt="QIS College of Engineering and Technology Logo"
                             className="logo-emblem"
                         />
